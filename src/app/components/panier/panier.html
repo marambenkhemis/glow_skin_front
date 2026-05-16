@@ -11,7 +11,20 @@
   <!-- Confirmation -->
   @if (confirmation()) {
   <div class="confirm-card">
-    <div class="confirm-icon">🎉</div>
+    <div class="confirm-icon">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="currentColor"
+        class="bi bi-check-circle-fill"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"
+        />
+      </svg>
+    </div>
     <h2>Commande #{{ confirmation() }} confirmée !</h2>
     <p>Merci pour votre achat. Vous serez notifié(e) de son avancement.</p>
     <a class="btn-back" [routerLink]="['/catalogue']">Continuer mes achats</a>
@@ -21,7 +34,7 @@
   <!-- Panier vide -->
   @if (panier.count() === 0) {
   <div class="empty-state">
-    <div class="empty-icon">🛍️</div>
+    <div class="empty-icon"></div>
     <h2>Votre panier est vide</h2>
     <p>Ajoutez des produits depuis le catalogue.</p>
     <a class="btn-back" [routerLink]="['/catalogue']">Voir le catalogue</a>
@@ -34,30 +47,50 @@
 
     @for (item of panier.items(); track item.produit.id) {
     <div class="panier-item">
-      <img [src]="item.produit.imageUrl || 'assets/placeholder.png'" [alt]="item.produit.nom" class="item-img" />
+      <img
+        [src]="item.produit.imageUrl || 'assets/placeholder.png'"
+        [alt]="item.produit.nom"
+        class="item-img"
+      />
       <div class="item-info">
         <span class="item-name">{{ item.produit.nom }}</span>
         <span class="item-cat">{{ item.produit.categorie?.nom }}</span>
-        <span class="item-price">{{ item.produit.prix | currency : 'TND' : 'symbol' : '1.2-2' }} / unité</span>
+        <span class="item-price"
+          >{{ item.produit.prix | currency : 'TND' : 'symbol' : '1.2-2' }} / unité</span
+        >
       </div>
       <div class="item-controls">
-        <button class="qty-btn" (click)="panier.changerQuantite(item.produit.id, item.quantite - 1)">
+        <button
+          class="qty-btn"
+          (click)="panier.changerQuantite(item.produit.id, item.quantite - 1)"
+        >
           −
         </button>
         <span class="qty-val">{{ item.quantite }}</span>
-        <button class="qty-btn" (click)="panier.changerQuantite(item.produit.id, item.quantite + 1)">
+        <button
+          class="qty-btn"
+          (click)="panier.changerQuantite(item.produit.id, item.quantite + 1)"
+        >
           +
         </button>
       </div>
       <span class="item-subtotal">{{
         item.produit.prix * item.quantite | currency : 'TND' : 'symbol' : '1.2-2'
-        }}</span>
+      }}</span>
       <button class="item-del" (click)="panier.retirer(item.produit.id)" title="Supprimer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3"
-          viewBox="0 0 16 16">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-trash3"
+          viewBox="0 0 16 16"
+        >
           <path
-            d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
-        </svg> </button>
+            d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"
+          />
+        </svg>
+      </button>
     </div>
     }
 
@@ -84,24 +117,38 @@
 
       <div class="field-group">
         <label class="field-label">Adresse de livraison</label>
-        <textarea class="field-input" rows="3" placeholder="Ex : 12 rue des Jasmins, Tunis" [ngModel]="adresse()"
-          (ngModelChange)="adresse.set($event)"></textarea>
+        <textarea
+          class="field-input"
+          rows="3"
+          placeholder="Ex : 12 rue des Jasmins, Tunis"
+          [ngModel]="adresse()"
+          (ngModelChange)="adresse.set($event)"
+        ></textarea>
       </div>
 
       @if (erreur()) {
       <p class="err-msg">{{ erreur() }}</p>
       }
 
-      <button class="btn-order" [disabled]="loading() || !adresse().trim()" (click)="passerCommande()">
-        @if (loading()) {
-        <span class="btn-spinner"></span> Traitement… } @else {
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag-check"
-          viewBox="0 0 16 16">
-          <path fill-rule="evenodd"
-            d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0" />
+      <!-- Opens payment modal instead of submitting directly -->
+      <button class="btn-order" [disabled]="!adresse().trim()" (click)="ouvrirPaiement()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-bag-check"
+          viewBox="0 0 16 16"
+        >
           <path
-            d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
-        </svg> Passer la commande }
+            fill-rule="evenodd"
+            d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0"
+          />
+          <path
+            d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"
+          />
+        </svg>
+        Passer la commande
       </button>
 
       <a class="btn-continue" [routerLink]="['/catalogue']">← Continuer mes achats</a>
@@ -110,3 +157,217 @@
 
   } }
 </div>
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║         PAYMENT MODAL               ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+@if (showPayment()) {
+<div class="pay-backdrop" (click)="fermerPaiement()">
+  <div class="pay-modal" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="pay-header">
+      <div class="pay-header-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          fill="currentColor"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1H0zm0 3h16v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm3 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z"
+          />
+        </svg>
+      </div>
+      <div>
+        <h2 class="pay-title">Mode de paiement</h2>
+        <p class="pay-subtitle">Choisissez comment vous souhaitez régler</p>
+      </div>
+      <button class="pay-close" (click)="fermerPaiement()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          fill="currentColor"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Order recap -->
+    <div class="pay-recap">
+      <span class="pay-recap-label">Total à régler</span>
+      <span class="pay-recap-amount">{{
+        panier.total() | currency : 'TND' : 'symbol' : '1.2-2'
+      }}</span>
+    </div>
+
+    <!-- Payment options -->
+    <div class="pay-options">
+      <!-- Cash -->
+      <label class="pay-option" [class.selected]="modePaiement() === 'ESPECES'">
+        <input
+          type="radio"
+          name="paiement"
+          value="ESPECES"
+          [checked]="modePaiement() === 'ESPECES'"
+          (change)="modePaiement.set('ESPECES')"
+        />
+        <div class="pay-option-icon especes">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1H1zm7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
+            <path
+              d="M0 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V7a2 2 0 0 1-2-2z"
+            />
+          </svg>
+        </div>
+        <div class="pay-option-info">
+          <span class="pay-option-name">Espèces</span>
+          <span class="pay-option-desc">Paiement à la livraison</span>
+        </div>
+        <div class="pay-option-check">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"
+            />
+          </svg>
+        </div>
+      </label>
+
+      <!-- Card -->
+      <label class="pay-option" [class.selected]="modePaiement() === 'CARTE'">
+        <input
+          type="radio"
+          name="paiement"
+          value="CARTE"
+          [checked]="modePaiement() === 'CARTE'"
+          (change)="modePaiement.set('CARTE')"
+        />
+        <div class="pay-option-icon carte">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1H0zm0 3h16v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm3 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1z"
+            />
+          </svg>
+        </div>
+        <div class="pay-option-info">
+          <span class="pay-option-name">Carte bancaire</span>
+          <span class="pay-option-desc">Visa, Mastercard, CIB</span>
+        </div>
+        <div class="pay-option-check">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"
+            />
+          </svg>
+        </div>
+      </label>
+
+      <!-- Bank transfer -->
+      <label class="pay-option" [class.selected]="modePaiement() === 'VIREMENT'">
+        <input
+          type="radio"
+          name="paiement"
+          value="VIREMENT"
+          [checked]="modePaiement() === 'VIREMENT'"
+          (change)="modePaiement.set('VIREMENT')"
+        />
+        <div class="pay-option-icon virement">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M8 .5a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0V1a.5.5 0 0 1 .5-.5M3.5 5.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 0 1H4a.5.5 0 0 1-.5-.5M2 8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm1 0v5h10V8z"
+            />
+            <path d="M5 10a1 1 0 1 0 0 2 1 1 0 0 0 0-2m3 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+          </svg>
+        </div>
+        <div class="pay-option-info">
+          <span class="pay-option-name">Virement bancaire</span>
+          <span class="pay-option-desc">Sous 2–3 jours ouvrés</span>
+        </div>
+        <div class="pay-option-check">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"
+            />
+          </svg>
+        </div>
+      </label>
+    </div>
+
+    @if (erreur()) {
+    <p class="err-msg" style="margin: 0 0 12px">{{ erreur() }}</p>
+    }
+
+    <!-- Actions -->
+    <div class="pay-actions">
+      <button class="pay-btn-cancel" (click)="fermerPaiement()">Annuler</button>
+      <button
+        class="pay-btn-confirm"
+        [disabled]="!modePaiement() || loading()"
+        (click)="confirmerPaiement()"
+      >
+        @if (loading()) {
+        <span class="btn-spinner"></span> Traitement… } @else { Confirmer ·
+        {{ panier.total() | currency : 'TND' : 'symbol' : '1.2-2' }}
+        }
+      </button>
+    </div>
+
+    <!-- Security note -->
+    <p class="pay-secure">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="12"
+        height="12"
+        fill="currentColor"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.856C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56l.100.028c1.167.32 2.286.68 2.942.894a1.48 1.48 0 0 1 1.01 1.21c.582 4.373-.36 7.765-2.13 10.083a11.7 11.7 0 0 1-2.516 2.46 7 7 0 0 1-1.048.625c-.28.132-.581.24-.883.24s-.602-.108-.883-.24a7 7 0 0 1-1.048-.625 11.7 11.7 0 0 1-2.516-2.46C1.39 10.333.448 6.94 1.03 2.568A1.48 1.48 0 0 1 2.04 1.358C2.696 1.144 3.815.784 4.982.464z"
+        />
+      </svg>
+      Paiement 100 % sécurisé · Données chiffrées SSL
+    </p>
+  </div>
+</div>
+}

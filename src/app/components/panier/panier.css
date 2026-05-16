@@ -9,70 +9,70 @@
 
 /* Reuse hero styles from your existing CSS */
 .hero {
-    background: linear-gradient(135deg, #5def92 0%, #22c55e 50%, #4ade80 100%);
-    padding: 20px 50px;
-    position: relative;
-    overflow: hidden;
+  background: linear-gradient(135deg, #5def92 0%, #22c55e 50%, #4ade80 100%);
+  padding: 20px 50px;
+  position: relative;
+  overflow: hidden;
 }
 
 .hero::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    right: -10%;
-    width: 300px;
-    height: 300px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
 }
 
 .hero-content {
-    max-width: 680px;
-    position: relative;
-    z-index: 1;
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-tag {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .hero h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: white;
-    line-height: 1.15;
-    margin-bottom: 16px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 16px;
 }
 
 .hero h1 span {
-    color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .hero-sub {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 15px;
-    margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  margin-bottom: 24px;
 }
 
 .hero-badges {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .hero-badges span {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 500;
-    backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
 }
 
 /* ── Layout ──────────────────────────────────────────────────────────────── */
@@ -417,4 +417,286 @@
 
 .btn-back:hover {
   opacity: 0.88;
+}
+/* ══════════════════════════════════════════
+   PAYMENT MODAL
+══════════════════════════════════════════ */
+
+.pay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: backdropIn 0.2s ease;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pay-modal {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.pay-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pay-header-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2px;
+}
+
+.pay-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.pay-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.pay-close:hover {
+  background: var(--primary-lighter);
+  color: var(--primary);
+}
+
+/* Recap amount */
+.pay-recap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 24px 4px;
+  padding: 14px 18px;
+  background: var(--primary-lighter, #f0fdf4);
+  border-radius: 12px;
+}
+
+.pay-recap-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pay-recap-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Options */
+.pay-options {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+}
+
+.pay-option input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pay-option:hover {
+  border-color: var(--primary-light);
+  background: var(--primary-lighter, #f0fdf4);
+}
+
+.pay-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-lighter, #f0fdf4);
+}
+
+.pay-option-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pay-option-icon.especes {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+.pay-option-icon.carte {
+  background: #dbeafe;
+  color: #2563eb;
+}
+.pay-option-icon.virement {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.pay-option-info {
+  flex: 1;
+}
+
+.pay-option-name {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.pay-option-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pay-option-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+
+.pay-option.selected .pay-option-check {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Actions */
+.pay-actions {
+  display: flex;
+  gap: 10px;
+  padding: 4px 24px 20px;
+}
+
+.pay-btn-cancel {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pay-btn-cancel:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.pay-btn-confirm {
+  flex: 2;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pay-btn-confirm:hover:not(:disabled) {
+  background: var(--primary-dark, #16a34a);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
+}
+
+.pay-btn-confirm:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Security note */
+.pay-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 24px 20px;
+  margin: 0;
 }
