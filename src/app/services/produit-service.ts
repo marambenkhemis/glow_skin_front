@@ -28,7 +28,7 @@ export class ProduitService {
     return firstValueFrom(this.http.get<Produit[]>(`${this.api}/nom?nom=${nom}`));
   }
 
-  addProduit(p: Partial<Produit>): Promise<Produit> {
+  addProduit(p: Produit): Promise<Produit> {
     return firstValueFrom(this.http.post<Produit>(this.api, p));
   }
 
@@ -37,7 +37,7 @@ export class ProduitService {
   }
 
   deleteProduit(id: number): Promise<void> {
-    return firstValueFrom(this.http.delete<void>(`${this.api}/${id}`));
+    return firstValueFrom(this.http.delete<void>(`${this.api}/delete/${id}`));
   }
 
 }

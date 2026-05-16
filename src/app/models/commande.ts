@@ -1,4 +1,5 @@
 import { LigneCommande } from "./ligne-commande";
+import { Client, Livreur, Preparateur } from "./utilisateur";
 
 export type StatutCommande =
   | 'EN_ATTENTE'
@@ -10,12 +11,16 @@ export type StatutCommande =
   | 'ANNULEE'
   | 'REFUSEE';
 export interface Commande {
-    id: number;
-    reference:string;
-    modePaiment:string;
-    dateCommande:Date;
-    lignes?:LigneCommande[];
-    adresseLivraison?:string;
-    statutCommande?:StatutCommande;
-    dateLivraison?:Date;
+  id: number;
+  reference: string;
+  modePaiment: string;
+  dateCommande: Date;
+  lignes?: LigneCommande[];
+  adresseLivraison?: string;
+  statutCommande: StatutCommande;
+  dateLivraison?: Date;
+  montantTotal: number;
+  client?: Client;
+  livreur?: Livreur;
+  preparateur?: Preparateur;
 }

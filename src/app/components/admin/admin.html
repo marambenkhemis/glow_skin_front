@@ -1,0 +1,361 @@
+<app-navbar />
+<div class="admin-page">
+    <div class="admin-header">
+        <h1>Tableau de bord <span>Administrateur</span></h1>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-icon green">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-graph-up-arrow" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5" />
+                </svg>
+            </div>
+            <div class="kpi-info">
+                <p>Chiffre d'affaires</p>
+                <h3>{{chiffreAffaires() | number:'1.2-2'}}€</h3>
+                <span>Total des commandes</span>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon orange">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                </svg>
+            </div>
+            <div class="kpi-info">
+                <p>En attente</p>
+                <h3>{{commandesEnAttente()}}</h3>
+                <span>Commandes à traiter</span>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-box-seam" viewBox="0 0 16 16">
+                    <path
+                        d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z" />
+                </svg>
+            </div>
+            <div class="kpi-info">
+                <p>Produits</p>
+                <h3>{{produits().length}}</h3>
+                <span>{{produitsFaibleStock()}} stock limité</span>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon purple">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
+                </svg>
+            </div>
+            <div class="kpi-info">
+                <p>Clients</p>
+                <h3>{{clients().length}}</h3>
+                <span>Total inscrits</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        @for (tab of tabs; track tab.key) {
+        <button class="tab-btn" [class.active]="activeTab() === tab.key" (click)="activeTab.set(tab.key)">
+            <i [class]="'bi ' + tab.icon"></i>
+            {{tab.label}}
+        </button>
+        }
+    </div>
+
+    @if (activeTab() === 'commandes') {
+    <div class="content-card">
+        <h3>Gestion des commandes</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Montant</th>
+                        <th>Statut</th>
+                        <th>Livreur</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (c of commandes(); track c.id) {
+                    <tr>
+                        <td class="ref">{{c.reference}}</td>
+                        <td>{{c.dateCommande | date:'dd/MM/yyyy'}}</td>
+                        <td>{{c.client?.nom}}</td>
+                        <td class="amount">{{c.montantTotal | number:'1.2-2'}}€</td>
+                        <td><span [class]="statutClass(c.statutCommande)">{{c.statutCommande}}</span></td>
+                        <td>{{c.livreur?.nom || '—'}}</td>
+                        <td class="actions-cell">
+                            @if (c.statutCommande === 'EN_ATTENTE') {
+                            <button class="btn-action green" (click)="valider(c.id)">Valider</button>
+                            <button class="btn-action red" (click)="annuler(c.id)">Annuler</button>
+                            }
+                            @if (c.statutCommande === 'PRETE') {
+                            <select [(ngModel)]="selectedLivreurs[c.id]" class="select-sm">
+                                <option [value]="0">Choisir livreur</option>
+                                @for (l of livreurs(); track l.id) {
+                                <option [value]="l.id">{{l.nom}}</option>
+                                }
+                            </select>
+                            <button class="btn-action green" (click)="assignerLivreur(c.id)"
+                                [disabled]="!selectedLivreurs[c.id]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-person-check" viewBox="0 0 16 16">
+                                    <path
+                                        d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
+                                    <path
+                                        d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z" />
+                                </svg> Assigner
+                            </button>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+
+    @if (activeTab() === 'produits') {
+    <div class="content-card">
+        <div class="content-header">
+            <h3>Gestion des produits</h3>
+            <button class="btn-add" (click)="showProduitForm.set(!showProduitForm())">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                </svg>
+                Nouveau
+            </button>
+        </div>
+        @if (showProduitForm()) {
+        <div class="inline-form">
+            <div class="form-grid">
+                <label for="nom">Nom du produit</label>
+                <input id="nom" placeholder="Nom du produit" [(ngModel)]="produitForm.nom" class="form-inp">
+                <label for="prix">Prix (TND)</label>
+                <input id="prix" type="number" placeholder="Prix (TND)" [(ngModel)]="produitForm.prix" class="form-inp">
+                <label for="stock">Stock</label>
+                <input id="stock" type="number" placeholder="Stock" [(ngModel)]="produitForm.stock" class="form-inp">
+                <label for="categorieId">Catégorie</label>
+                <select id="categorieId" [(ngModel)]="produitForm.categorieId" class="form-inp">
+                    <option value="">Catégorie</option>
+                    @for (cat of categories(); track cat.id) {
+                    <option [value]="cat.id">{{cat.nom}}</option>
+                    }
+                </select>
+                <label for="imageUrl">URL de l'image</label>
+                <input id="imageUrl" placeholder="URL image" [(ngModel)]="produitForm.imageUrl" class="form-inp"
+                    style="grid-column: span 2">
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Description" [(ngModel)]="produitForm.description" class="form-inp" rows="2"
+                    style="grid-column: span 2"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn-action green" (click)="addProduit()">Enregistrer</button>
+                <button class="btn-action gray" (click)="showProduitForm.set(false)">Annuler</button>
+            </div>
+        </div>
+        }
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (p of produits(); track p.id) {
+                    <tr>
+                        <td><img [src]="p.imageUrl" [alt]="p.nom" class="table-img"></td>
+                        <td class="fw-bold">{{p.nom}}</td>
+                        <td>{{p.categorie?.nom}}</td>
+                        <td class="amount">{{p.prix | number:'1.2-2'}}€</td>
+                        <td [class.low-stock]="p.stock < 5">{{p.stock}}</td>
+                        <td>
+                            <button class="btn-action red" (click)="deleteProduit(p.id)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-trash3" viewBox="0 0 16 16">
+                                    <path
+                                        d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
+                                </svg> </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+
+    @if (activeTab() === 'categories') {
+    <div class="content-card">
+        <h3>Gestion des catégories</h3>
+        <div class="add-cat-row">
+            <input placeholder="Nom de la catégorie" [(ngModel)]="newCatNom" class="form-inp">
+            <button class="btn-add" (click)="addCat()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                </svg>
+                Ajouter
+            </button>
+        </div>
+        <div class="cat-chips">
+            @for (cat of categories(); track cat.id) {
+            <div class="cat-chip">
+                <span>{{cat.nom}}</span>
+                <button (click)="deleteCat(cat.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                    </svg> </button>
+            </div>
+            }
+        </div>
+    </div>
+    }
+
+    @if (activeTab() === 'clients') {
+    <div class="content-card">
+        <h3>Gestion des clients</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (u of clients(); track u.id) {
+                    <tr>
+                        <td class="fw-bold">{{u.nom}}</td>
+                        <td>{{u.email}}</td>
+                        <td>
+                            <span [class]="'status-badge ' + (u.actif ? 'active' : 'blocked')">
+                                {{u.actif ? 'Actif' : 'Bloqué'}}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn-action" [class]="u.actif ? 'btn-action orange' : 'btn-action green'"
+                                (click)="toggleActif(u.id)">
+                                {{u.actif ? 'Bloquer' : 'Activer'}}
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+
+    @if (activeTab() === 'personnel') {
+    <div class="content-card">
+        <div class="content-header">
+            <h3>Gestion du personnel</h3>
+            <button class="btn-add" (click)="showPersonnelForm.set(!showPersonnelForm())">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                </svg>
+                Ajouter
+            </button>
+        </div>
+        @if (showPersonnelForm()) {
+        <div class="inline-form">
+            <div class="form-grid">
+                <select [(ngModel)]="personnelType" class="form-inp">
+                    <option value="LIVREUR">Livreur</option>
+                    <option value="PREPARATEUR">Préparateur</option>
+                </select>
+                <input placeholder="Nom complet" [(ngModel)]="personnelForm.nom" class="form-inp">
+                <input placeholder="Email" [(ngModel)]="personnelForm.email" class="form-inp">
+                <input type="password" placeholder="Mot de passe" [(ngModel)]="personnelForm.password" class="form-inp">
+                @if (personnelType === 'LIVREUR') {
+                <input placeholder="Véhicule" [(ngModel)]="personnelForm.vehicule" class="form-inp">
+                }
+            </div>
+            <div class="form-actions">
+                <button class="btn-action green" (click)="addPersonnel()">Enregistrer</button>
+                <button class="btn-action gray" (click)="showPersonnelForm.set(false)">Annuler</button>
+            </div>
+        </div>
+        }
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (u of personnel(); track u.id) {
+                    <tr>
+                        <td class="fw-bold">{{u.nom}}</td>
+                        <td>{{u.email}}</td>
+                        <td><span class="role-badge">{{u.role}}</span></td>
+                        <td>
+                            <span [class]="'status-badge ' + (u.actif ? 'active' : 'blocked')">
+                                {{u.actif ? 'Actif' : 'Bloqué'}}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            <button class="btn-action" [class]="u.actif ? 'btn-action orange' : 'btn-action green'"
+                                (click)="toggleActif(u.id)">
+                                {{u.actif ? 'Bloquer' : 'Activer'}}
+                            </button>
+                            <button class="btn-action red" (click)="deleteUser(u.id)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-trash3" viewBox="0 0 16 16">
+                                    <path
+                                        d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
+                                </svg> </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+</div>
+
+@if (toast()) {
+<div class="toast-success">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+        class="bi bi-check-circle-fill me-2" viewBox="0 0 16 16">
+        <path
+            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+    </svg> {{toast()}}
+</div>
+}

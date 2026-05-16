@@ -6,6 +6,7 @@ import { ProduitDetail } from './components/produits/produit-detail/produit-deta
 import { Panier } from './components/panier/panier';
 import { PreparateurDashboard } from './dashboards/preparateur-dashboard/preparateur-dashboard';
 import { LivreurDashboard } from './dashboards/livreur-dashboard/livreur-dashboard';
+import { Admin } from './components/admin/admin';
 
 export const routes: Routes = [
     {path:'', redirectTo:'catalogue', pathMatch:'full'},
@@ -15,5 +16,6 @@ export const routes: Routes = [
     {path:'produit/:id',component:ProduitDetail},
     { path: 'panier', component: Panier },
     {path:'preparateur',component:PreparateurDashboard},
-    {path:'livreur',component:LivreurDashboard}
+    {path:'livreur',component:LivreurDashboard},
+    {path:'admin',component:Admin}
 ];

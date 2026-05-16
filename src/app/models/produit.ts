@@ -1,3 +1,4 @@
+import { Admin } from "../components/admin/admin";
 import { Categorie } from "./categorie";
 
 export interface Produit {
@@ -6,10 +7,11 @@ export interface Produit {
     description : string;
     prix : number;
     stock : number;
-    promotions : number;
+    promotion : number;
     tauxReduction : number;
     imageUrl : string;
     note : number;
     nombreAvis : number;
     categorie ?: Categorie;
+
 }
