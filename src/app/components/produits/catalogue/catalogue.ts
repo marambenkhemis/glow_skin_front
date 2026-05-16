@@ -1,16 +1,17 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ProduitService } from '../../../services/produit-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Categorie, Produit } from '../../../models/produit';
+import { Produit } from '../../../models/produit';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe, NgClass } from '@angular/common';
 import { Navbar } from '../../navbar/navbar';
 import { CategorieService } from '../../../services/categorie-service';
 import { PanierService } from '../../../services/panier-service';
+import { Categorie } from '../../../models/categorie';
 
 @Component({
   selector: 'app-catalogue',
-  imports: [FormsModule, RouterLink, DecimalPipe, Navbar, NgClass],
+  imports: [FormsModule, RouterLink, DecimalPipe, Navbar],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.css',
 })

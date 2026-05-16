@@ -1,8 +1,8 @@
 import { LigneCommande } from "./ligne-commande";
 
 export interface CommandeRequest {
-    clientId: number;
+  clientId: number;
   lignes: LigneCommande[];
   adresseLivraison?: string;
-   modePaiement:string;
+  modePaiement: string;
 }

@@ -10,7 +10,6 @@ export class CommandeService {
   private api = `${environment.apiUrl}/commandes`;
   private http = inject(HttpClient);
 
-  // ── Lecture ──────────────────────────────────────────────────────────────
   getAll(): Promise<Commande[]> {
     return firstValueFrom(this.http.get<Commande[]>(this.api));
   }
@@ -36,12 +35,10 @@ export class CommandeService {
     return firstValueFrom(this.http.get<Commande[]>(`${this.api}/statut`, { params }));
   }
 
-  // ── Création ─────────────────────────────────────────────────────────────
   creerCommande(req: CommandeRequest): Promise<Commande> {
     return firstValueFrom(this.http.post<Commande>(this.api, req));
   }
 
-  // ── Préparation ───────────────────────────────────────────────────────────
   assignerPreparateur(id: number, prepId: number): Promise<Commande> {
     return firstValueFrom(
       this.http.put<Commande>(`${this.api}/${id}/assigner-preparateur/${prepId}`, {})
@@ -58,7 +55,6 @@ export class CommandeService {
     return firstValueFrom(this.http.put<Commande>(`${this.api}/prete/${id}`, {}));
   }
 
-  // ── Livraison ─────────────────────────────────────────────────────────────
   assignerLivreur(id: number, livreurId: number): Promise<Commande> {
     return firstValueFrom(
       this.http.put<Commande>(`${this.api}/${id}/assigner-livreur/${livreurId}`, {})
@@ -82,7 +78,6 @@ export class CommandeService {
     return firstValueFrom(this.http.put<Commande>(`${this.api}/refuser/${id}`, {}));
   }
 
-  // ── Validation / Annulation ───────────────────────────────────────────────
   valider(id: number): Promise<Commande> {
     return firstValueFrom(this.http.put<Commande>(`${this.api}/valider/${id}`, {}));
   }

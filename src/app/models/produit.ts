@@ -1,3 +1,5 @@
+import { Categorie } from "./categorie";
+
 export interface Produit {
     id : number;
     nom : string;
@@ -9,10 +11,5 @@ export interface Produit {
     imageUrl : string;
     note : number;
     nombreAvis : number;
-    categorie ?: Categorie
-}
-
-export interface Categorie{
-    id : number;
-    nom : string;
+    categorie ?: Categorie;
 }

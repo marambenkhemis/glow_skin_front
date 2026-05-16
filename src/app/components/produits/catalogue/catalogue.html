@@ -1,4 +1,4 @@
-<!-- <app-navbar />
+<app-navbar />
 
 <section class="hero">
   <div class="hero-content">
@@ -15,180 +15,16 @@
   </div>
 </section>
 
-<div class="catalogue-layout">
-  <aside class="sidebar">
-    <div class="sidebar-card">
-      <h3>Filtres</h3>
 
-      <div class="filter-section">
-        <p class="filter-label">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            class="bi bi-funnel me-1"
-            viewBox="0 0 16 16"
-          >
-            <path
-              d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"
-            />
-          </svg>
-          Catégories
-        </p>
-        <ul class="cat-list">
-          <li [class.active]="!selectedCat()" (click)="selectedCat.set(null)">Tous les produits</li>
-          @for (cat of categories(); track cat.id) {
-          <li [class.active]="selectedCat()?.id === cat.id" (click)="selectedCat.set(cat)">
-            {{ cat.nom }}
-          </li>
-          }
-        </ul>
-      </div>
-
-      <div class="filter-section">
-        <p class="filter-label">
-          Prix max : <strong>{{ maxPrix }}TND</strong>
-        </p>
-        <input type="range" class="price-range" min="0" max="200" [(ngModel)]="maxPrix" />
-        <div class="price-labels"><span>0TND</span><span>200TND</span></div>
-      </div>
-    </div>
-  </aside>
-
-  <main class="products-area">
-    <div class="products-header">
-      <p class="products-count">{{ filteredProduits().length }} produits</p>
-      <p class="drag-tip">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          fill="currentColor"
-          class="bi bi-hand-index-thumb"
-          viewBox="0 0 16 16"
-        >
-          <path
-            d="M6.75 1a.75.75 0 0 1 .75.75V8a.5.5 0 0 0 1 0V5.467l.086-.004c.317-.012.637-.008.816.027.134.027.294.096.448.182.077.042.15.147.15.314V8a.5.5 0 0 0 1 0V6.435l.106-.01c.316-.024.584-.01.708.04.118.046.3.207.486.43.081.096.15.19.2.259V8.5a.5.5 0 1 0 1 0v-1h.342a1 1 0 0 1 .995 1.1l-.271 2.715a2.5 2.5 0 0 1-.317.991l-1.395 2.442a.5.5 0 0 1-.434.252H6.118a.5.5 0 0 1-.447-.276l-1.232-2.465-2.512-4.185a.517.517 0 0 1 .809-.631l2.41 2.41A.5.5 0 0 0 6 9.5V1.75A.75.75 0 0 1 6.75 1M8.5 4.466V1.75a1.75 1.75 0 1 0-3.5 0v6.543L3.443 6.736A1.517 1.517 0 0 0 1.07 8.588l2.491 4.153 1.215 2.43A1.5 1.5 0 0 0 6.118 16h6.302a1.5 1.5 0 0 0 1.302-.756l1.395-2.441a3.5 3.5 0 0 0 .444-1.389l.271-2.715a2 2 0 0 0-1.99-2.199h-.581a5 5 0 0 0-.195-.248c-.191-.229-.51-.568-.88-.716-.364-.146-.846-.132-1.158-.108l-.132.012a1.26 1.26 0 0 0-.56-.642 2.6 2.6 0 0 0-.738-.288c-.31-.062-.739-.058-1.05-.046zm2.094 2.025"
-          />
-        </svg>
-        Glissez vers le panier
-      </p>
-    </div>
-
-    <div class="products-grid">
-      @for (p of filteredProduits(); track p.id) {
-      <div
-        class="product-card"
-        [class.dragging]="draggingId() === p.id"
-        draggable="true"
-        (dragstart)="onDragStart($event, p)"
-        (dragend)="onDragEnd()"
-      >
-        <div class="product-img-wrap">
-          <img [src]="p.imageUrl" [alt]="p.nom" class="product-img" />
-          <div class="drag-overlay">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              fill="currentColor"
-              class="bi bi-hand-index-thumb-fill"
-              viewBox="0 0 16 16"
-            >
-              <path
-                d="M8.5 1.75v2.716l.047-.002c.312-.012.742-.016 1.051.046.28.056.543.18.738.288.273.152.456.385.56.642l.132-.012c.312-.024.794-.038 1.158.108.37.148.689.487.88.716q.113.137.195.248h.582a2 2 0 0 1 1.99 2.199l-.272 2.715a3.5 3.5 0 0 1-.444 1.389l-1.395 2.441A1.5 1.5 0 0 1 12.42 16H6.118a1.5 1.5 0 0 1-1.342-.83l-1.215-2.43L1.07 8.589a1.517 1.517 0 0 1 2.373-1.852L5 8.293V1.75a1.75 1.75 0 0 1 3.5 0"
-              />
-            </svg>
-            Glisser vers le panier
-          </div>
-          <span class="cat-badge">{{ p.categorie?.nom }}</span>
-        </div>
-        <div class="product-body">
-          <a [routerLink]="['/produit', p.id]" class="product-name">{{ p.nom }}</a>
-          <div class="product-stars">
-            @for (s of getStars(p.note); track $index) {
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="11"
-              height="11"
-              fill="currentColor"
-              viewBox="0 0 16 16"
-              [class.filled]="s"
-              [class.empty]="!s"
-              class="star-icon"
-            >
-              <path
-                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"
-              />
-            </svg>
-            }
-            <span class="star-score">{{ p.note }}</span>
-            <span class="star-count">({{ p.nombreAvis }})</span>
-          </div>
-          <div class="product-footer">
-            <span class="product-price">{{ p.prix | number : '1.2-2' }}TND</span>
-            <button class="add-btn">
-              (click)="addToCart(p)"
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                fill="currentColor"
-                class="bi bi-bag-plus"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M8 7.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V12a.5.5 0 0 1-1 0v-1.5H6a.5.5 0 0 1 0-1h1.5V8a.5.5 0 0 1 .5-.5"
-                />
-                <path
-                  d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-      }
-    </div>
-  </main>
-</div> -->
-<app-navbar />
-
-<!-- ── Hero ──────────────────────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="hero-content">
-    <p class="hero-tag">✦ Collection GlowSkin</p>
-    <h1>Votre routine <span>beauté</span><br />réinventée</h1>
-    <p class="hero-sub">
-      Des soins naturels soigneusement sélectionnés pour sublimer votre peau au quotidien.
-    </p>
-    <div class="hero-badges">
-      <span>🌿 Naturel</span>
-      <span>✨ Certifié</span>
-      <span>📦 Livraison rapide</span>
-      <span>💚 Cruelty-free</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── Floating drop-zone (bag icon, bottom-right) ───────────────────────────── -->
-
-<!-- ── Toast notification ────────────────────────────────────────────────────── -->
 <div class="toast" [class.show]="toastVisible()">
   <i class="bi bi-check-circle-fill"></i>
   {{ toastMsg() }}
 </div>
 
-<!-- ── Catalogue layout ───────────────────────────────────────────────────────── -->
 <div class="catalogue-layout">
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-card">
       <h3>Filtres</h3>
-
-      <!-- Categories -->
       <div class="filter-section">
         <p class="filter-label">Catégories</p>
         <ul class="cat-list">
@@ -202,47 +38,33 @@
           }
         </ul>
       </div>
-
-      <!-- Price range -->
       <div class="filter-section">
         <p class="filter-label">Prix max — {{ maxPrix | number : '1.0-0' }} TND</p>
         <input type="range" class="price-range" min="0" max="500" step="5" [(ngModel)]="maxPrix" />
         <div class="price-labels"><span>0 TND</span><span>500 TND</span></div>
       </div>
-
-      <!-- Mini cart summary -->
       <div class="mini-panier">
         <p class="filter-label">Mon panier ({{ panier.count() }})</p>
       </div>
     </div>
   </aside>
-
-  <!-- Products -->
   <main>
     <div class="products-header">
       <span class="products-count">{{ filteredProduits().length }} produit(s)</span>
       <span class="drag-tip">✦ Glissez un produit vers le sac pour l'ajouter</span>
     </div>
-
-    @if (loading()) {
-    <div class="loading-state">
-      <div class="spinner"></div>
-      <p>Chargement des produits…</p>
-    </div>
-    } @else {
     <div class="products-grid">
       @for (p of filteredProduits(); track p.id) {
-      <div
-        class="product-card"
-        [class.dragging]="draggingId() === p.id"
-        draggable="true"
-        (dragstart)="onDragStart($event, p)"
-        (dragend)="onDragEnd()"
-      >
+      <div class="product-card" [class.dragging]="draggingId() === p.id" draggable="true"
+        (dragstart)="onDragStart($event, p)" (dragend)="onDragEnd()">
         <div class="product-img-wrap">
           <img [src]="p.imageUrl || 'assets/placeholder.png'" [alt]="p.nom" class="product-img" />
           <div class="drag-overlay">
-            <i class="bi bi-arrows-move"></i>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-hand-index-thumb-fill" viewBox="0 0 16 16">
+              <path
+                d="M8.5 1.75v2.716l.047-.002c.312-.012.742-.016 1.051.046.28.056.543.18.738.288.273.152.456.385.56.642l.132-.012c.312-.024.794-.038 1.158.108.37.148.689.487.88.716q.113.137.195.248h.582a2 2 0 0 1 1.99 2.199l-.272 2.715a3.5 3.5 0 0 1-.444 1.389l-1.395 2.441A1.5 1.5 0 0 1 12.42 16H6.118a1.5 1.5 0 0 1-1.342-.83l-1.215-2.43L1.07 8.589a1.517 1.517 0 0 1 2.373-1.852L5 8.293V1.75a1.75 1.75 0 0 1 3.5 0" />
+            </svg>
             <span>Glisser vers le panier</span>
           </div>
           @if (p.categorie?.nom) {
@@ -251,26 +73,35 @@
         </div>
 
         <div class="product-body">
-          <a class="product-name" [routerLink]="['/produits', p.id]">{{ p.nom }}</a>
+          <a class="product-name" [routerLink]="['/produit', p.id]">{{ p.nom }}</a>
 
           <div class="product-stars">
-            @for (filled of getStars(p.note ?? 0); track $index) {
-            <i class="bi star" [ngClass]="filled ? 'bi-star-fill' : 'bi-star'"></i>
+            @for (s of getStars(p.note); track $index) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" fill="currentColor" viewBox="0 0 16 16"
+              [class.filled]="s" [class.empty]="!s" class="star-icon">
+              <path
+                d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+            </svg>
             }
-            <span class="star-score">{{ p.note ?? 0 | number : '1.1-1' }}</span>
-            <!-- <span class="star-count">({{ p.avis ?? 0 }})</span> -->
+            <span class="star-score">{{ p.note }}</span>
+            <span class="star-count">({{ p.nombreAvis }})</span>
           </div>
 
           <div class="product-footer">
             <span class="product-price">{{ p.prix | number : '1.2-2' }} TND</span>
             <button class="add-btn" (click)="addToCart(p)" title="Ajouter au panier">
-              <i class="bi bi-plus-lg"></i>
-            </button>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-bag-plus"
+                viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                  d="M8 7.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V12a.5.5 0 0 1-1 0v-1.5H6a.5.5 0 0 1 0-1h1.5V8a.5.5 0 0 1 .5-.5" />
+                <path
+                  d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+              </svg> </button>
           </div>
         </div>
       </div>
       }
     </div>
-    }
+    
   </main>
 </div>
