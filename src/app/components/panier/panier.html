@@ -1,0 +1,124 @@
+<!-- Hero -->
+<section class="hero panier-hero">
+  <div class="hero-content">
+    <p class="hero-tag">✦ Mon Panier</p>
+    <h1>Récapitulatif <span>de commande</span></h1>
+    <p class="hero-sub">Vérifiez vos articles et finalisez votre achat en toute sécurité.</p>
+  </div>
+</section>
+
+<div class="panier-layout">
+  <!-- Confirmation -->
+  @if (confirmation()) {
+  <div class="confirm-card">
+    <div class="confirm-icon">🎉</div>
+    <h2>Commande #{{ confirmation() }} confirmée !</h2>
+    <p>Merci pour votre achat. Vous serez notifié(e) de son avancement.</p>
+    <a class="btn-back" [routerLink]="['/catalogue']">Continuer mes achats</a>
+  </div>
+  } @else {
+
+  <!-- Panier vide -->
+  @if (panier.count() === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">🛍️</div>
+    <h2>Votre panier est vide</h2>
+    <p>Ajoutez des produits depuis le catalogue.</p>
+    <a class="btn-back" [routerLink]="['/catalogue']">Voir le catalogue</a>
+  </div>
+  } @else {
+
+  <!-- Items -->
+  <div class="items-col">
+    <h2 class="section-title">Articles ({{ panier.count() }})</h2>
+
+    @for (item of panier.items(); track item.produit.id) {
+    <div class="panier-item">
+      <img
+        [src]="item.produit.imageUrl || 'assets/placeholder.png'"
+        [alt]="item.produit.nom"
+        class="item-img"
+      />
+      <div class="item-info">
+        <span class="item-name">{{ item.produit.nom }}</span>
+        <span class="item-cat">{{ item.produit.categorie?.nom }}</span>
+        <span class="item-price"
+          >{{ item.produit.prix | currency : 'TND' : 'symbol' : '1.2-2' }} / unité</span
+        >
+      </div>
+      <div class="item-controls">
+        <button
+          class="qty-btn"
+          (click)="panier.changerQuantite(item.produit.id, item.quantite - 1)"
+        >
+          −
+        </button>
+        <span class="qty-val">{{ item.quantite }}</span>
+        <button
+          class="qty-btn"
+          (click)="panier.changerQuantite(item.produit.id, item.quantite + 1)"
+        >
+          +
+        </button>
+      </div>
+      <span class="item-subtotal">{{
+        item.produit.prix * item.quantite | currency : 'TND' : 'symbol' : '1.2-2'
+      }}</span>
+      <button class="item-del" (click)="panier.retirer(item.produit.id)" title="Supprimer">
+        <i class="bi bi-trash3"></i>
+      </button>
+    </div>
+    }
+
+    <button class="btn-clear" (click)="panier.vider()">Vider le panier</button>
+  </div>
+
+  <!-- Résumé + commande -->
+  <aside class="summary-col">
+    <div class="summary-card">
+      <h3>Résumé</h3>
+
+      <div class="summary-row">
+        <span>Sous-total</span>
+        <span>{{ panier.total() | currency : 'TND' : 'symbol' : '1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Livraison</span>
+        <span class="free">Gratuite</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <strong>{{ panier.total() | currency : 'TND' : 'symbol' : '1.2-2' }}</strong>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Adresse de livraison</label>
+        <textarea
+          class="field-input"
+          rows="3"
+          placeholder="Ex : 12 rue des Jasmins, Tunis"
+          [ngModel]="adresse()"
+          (ngModelChange)="adresse.set($event)"
+        ></textarea>
+      </div>
+
+      @if (erreur()) {
+      <p class="err-msg">{{ erreur() }}</p>
+      }
+
+      <button
+        class="btn-order"
+        [disabled]="loading() || !adresse().trim()"
+        (click)="passerCommande()"
+      >
+        @if (loading()) {
+        <span class="btn-spinner"></span> Traitement… } @else {
+        <i class="bi bi-bag-check"></i> Passer la commande }
+      </button>
+
+      <a class="btn-continue" [routerLink]="['/catalogue']">← Continuer mes achats</a>
+    </div>
+  </aside>
+
+  } }
+</div>
