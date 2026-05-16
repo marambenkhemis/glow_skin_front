@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PanierService } from '../../services/panier-service';
 import { CommandeService } from '../../services/commande-service';
+import { AuthService } from '../../services/auth-service';
 export type ModePaiement = 'CARTE' | 'ESPECES' | 'VIREMENT' | '';
 @Component({
   selector: 'app-panier',
@@ -13,6 +14,7 @@ export type ModePaiement = 'CARTE' | 'ESPECES' | 'VIREMENT' | '';
   styleUrl: './panier.css',
 })
 export class Panier {
+  client=inject(AuthService);
   panier = inject(PanierService);
   private commandeSvc = inject(CommandeService);
   showPayment = signal(false);
@@ -23,7 +25,7 @@ export class Panier {
   erreur = signal('');
 
   // Hard-coded client id — replace with your AuthService value
-  readonly CLIENT_ID = 1;
+  readonly CLIENT_ID = Number(this.client.getUser()?.id);
   ouvrirPaiement(): void {
     if (this.panier.count() === 0 || !this.adresse().trim()) return;
     this.erreur.set('');
