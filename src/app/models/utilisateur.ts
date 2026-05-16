@@ -9,18 +9,26 @@ export interface Utilisateur {
 
 
 export interface Client extends Utilisateur {
+    role: 'CLIENT';
     adresse?: String;
     tel?: String;
 
 }
 
 export interface Livreur extends Utilisateur {
+    role: 'LIVREUR';
     vehicule?: String;
     disponibilite?: boolean;
 
 }
 
-export interface Preparateur extends Utilisateur { }
+export interface Preparateur extends Utilisateur { 
+    role: 'PREPARATEUR';
+}
+
+export interface Administrateur extends Utilisateur{
+    role: 'ADMIN';
+}
 
 export interface LoginRequest {
     email: string;

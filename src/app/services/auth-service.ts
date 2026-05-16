@@ -29,6 +29,17 @@ export class AuthService {
 
   isAdmin(): boolean { return this.getUser()?.role === 'ADMIN'; }
 
+  isClient(): boolean { return this.getUser()?.role === 'CLIENT' }
+
+  isLivreur(): boolean { return this.getUser()?.role === 'LIVREUR' }
+
+  isPreparateur(): boolean { return this.getUser()?.role === 'PREPARATEUR' }
+
+  isLoggedIn(): boolean {
+    return this.getUser() !== null;
+  }
+
+
   logout() {
     localStorage.removeItem('user');
   }

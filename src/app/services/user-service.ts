@@ -54,4 +54,8 @@ export class UserService {
     return firstValueFrom(this.http.put(`${this.api}/preparateurs/${id}`, p));
   }
 
+  deleteUtilisateur(id: number): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`${this.api}/${id}`));
+  }
+
 }

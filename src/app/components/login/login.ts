@@ -30,21 +30,24 @@ export class Login implements OnInit {
   }
 
   async onSubmit() {
-    const res = await this.authservice.login(this.loginForm.value)
+    const res = await this.authservice.login(this.loginForm.value);
+
+    this.authservice.setUser(res);
+
     if (res.role === 'CLIENT') {
-      this.router.navigate(['/catalogue'])
+      this.router.navigate(['/catalogue']);
     }
     else if (res.role === 'LIVREUR') {
-      this.router.navigate(['/livreur'])
+      this.router.navigate(['/livreur']);
     }
     else if (res.role === 'PREPARATEUR') {
-      this.router.navigate(['/preparateur'])
+      this.router.navigate(['/preparateur']);
     }
     else if (res.role === 'ADMIN') {
-      this.router.navigate(['/admin'])
+      this.router.navigate(['/admin']);
     }
     else {
-      alert('Login failed')
+      alert('Login failed');
     }
   }
 
