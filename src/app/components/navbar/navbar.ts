@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Produit } from '../../models/produit';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
+import { PanierService } from '../../services/panier-service';
 
 @Component({
   selector: 'app-navbar',
@@ -15,7 +16,7 @@ import { DecimalPipe } from '@angular/common';
 export class Navbar {
 
   auth = inject(AuthService);
-  //panier = inject(PanierService);
+  panier = inject(PanierService);
   private produitService = inject(ProduitService);
   private router = inject(Router);
 
@@ -46,7 +47,7 @@ export class Navbar {
     e.preventDefault();
     this.cartDragOver.set(false);
     const data = e.dataTransfer?.getData('produit');
-    // if (data) this.panier.ajouter(JSON.parse(data));
+     if (data) this.panier.ajouter(JSON.parse(data));
   }
 
   logout() {

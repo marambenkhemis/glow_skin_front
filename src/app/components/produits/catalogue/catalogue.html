@@ -174,21 +174,6 @@
 </section>
 
 <!-- ── Floating drop-zone (bag icon, bottom-right) ───────────────────────────── -->
-<div
-  class="panier-dropzone"
-  [class.active]="dropzoneActive()"
-  [class.success]="dropSuccess()"
-  (dragover)="onDropzoneOver($event)"
-  (dragleave)="onDropzoneLeave()"
-  (drop)="onDrop($event)"
-  [routerLink]="dropzoneActive() || dropSuccess() ? null : ['/panier']"
->
-  <i class="bi" [ngClass]="dropSuccess() ? 'bi-check-lg' : 'bi-bag-heart-fill'"></i>
-  <span>{{ dropSuccess() ? 'Ajouté !' : dropzoneActive() ? 'Déposer ici' : 'Panier' }}</span>
-  @if (panier.count() > 0) {
-  <span class="dz-badge">{{ panier.count() }}</span>
-  }
-</div>
 
 <!-- ── Toast notification ────────────────────────────────────────────────────── -->
 <div class="toast" [class.show]="toastVisible()">
@@ -228,20 +213,6 @@
       <!-- Mini cart summary -->
       <div class="mini-panier">
         <p class="filter-label">Mon panier ({{ panier.count() }})</p>
-        @if (panier.count() === 0) {
-        <p class="empty-hint">Glissez des produits vers le sac 👉</p>
-        } @else { @for (item of panier.items(); track item.produit.id) {
-        <div class="mini-item">
-          <span class="mi-name">{{ item.produit.nom }}</span>
-          <span class="mi-qty">×{{ item.quantite }}</span>
-          <button class="mi-del" (click)="panier.retirer(item.produit.id)">✕</button>
-        </div>
-        }
-        <div class="mini-total">
-          Total : <strong>{{ panier.total() | number : '1.2-2' }} TND</strong>
-        </div>
-        <a class="btn-panier" [routerLink]="['/panier']">Voir le panier →</a>
-        }
       </div>
     </div>
   </aside>
