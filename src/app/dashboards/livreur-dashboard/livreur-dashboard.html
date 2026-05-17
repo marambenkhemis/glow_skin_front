@@ -150,7 +150,9 @@
       <div class="cmd-items">
         @for (ligne of cmd.lignes; track ligne.produitId) {
         <div class="cmd-item">
-          <span class="cmd-item-name">{{ 'Produit #' + ligne.produitId }}</span>
+          <span class="cmd-item-name">{{
+            ligne.produit?.nom ?? 'Produit #' + ligne.produitId
+          }}</span>
           <span class="cmd-item-qty">× {{ ligne.quantite }}</span>
         </div>
         }

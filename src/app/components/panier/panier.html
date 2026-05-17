@@ -70,6 +70,7 @@
         <button
           class="qty-btn"
           (click)="panier.changerQuantite(item.produit.id, item.quantite + 1)"
+          [disabled]="item.quantite >= item.produit.stock"
         >
           +
         </button>

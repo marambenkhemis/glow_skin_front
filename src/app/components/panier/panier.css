@@ -675,7 +675,10 @@
   justify-content: center;
   gap: 8px;
 }
-
+.qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 .pay-btn-confirm:hover:not(:disabled) {
   background: var(--primary-dark, #16a34a);
   transform: translateY(-1px);

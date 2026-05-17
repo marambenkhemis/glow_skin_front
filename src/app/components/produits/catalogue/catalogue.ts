@@ -61,7 +61,9 @@ export class Catalogue implements OnInit {
       }
     });
   }
-
+  getQuantiteInPanier(produitId: number): number {
+    return this.panier.items().find(i => i.produit.id === produitId)?.quantite ?? 0;
+  }
   // ── Cart ─────────────────────────────────────────────────────────────────────
   addToCart(p: Produit) {
     this.panier.ajouter(p);
