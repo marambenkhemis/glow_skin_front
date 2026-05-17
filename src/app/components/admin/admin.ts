@@ -50,6 +50,9 @@ export class Admin implements OnInit {
   showProduitForm = signal(false);
   showPersonnelForm = signal(false);
 
+  editingProduit = signal<Produit | null>(null);
+  editForm: any = {};
+
   selectedLivreurs: { [key: number]: number } = {};
   selectedPreparateurs: { [key: number]: number } = {};
   newCatNom = '';
@@ -93,11 +96,6 @@ export class Admin implements OnInit {
 
   statutClass(s: StatutCommande) { return `badge-statut badge-${s}`; }
 
-
-  setTab(tab: string) {
-    this.activeTab.set(tab);
-  }
-
   async valider(id: number) {
     await this.commandeService.valider(id);
     await this.loadAll();
@@ -127,17 +125,38 @@ export class Admin implements OnInit {
   }
 
   async addPersonnel() {
-
-    if (this.personnelType === 'LIVREUR') {
-      await this.userService.addLivreur({ ...this.personnelForm, disponibilite: true });
-    } else {
-      await this.userService.addPreparateur(this.personnelForm);
+    try {
+      if (this.personnelType === 'LIVREUR') {
+        const payload = {
+          nom: this.personnelForm.nom,
+          email: this.personnelForm.email,
+          password: this.personnelForm.password,
+          vehicule: this.personnelForm.vehicule || '',
+          disponibilite: true,        // ← disponible not disponibilite
+          actif: true,
+          role: 'LIVREUR'  as const        // ← required for Jackson @JsonTypeInfo
+        };
+        console.log('Livreur payload:', payload);
+        await this.userService.addLivreur(payload);
+      } else {
+        const payload = {
+          nom: this.personnelForm.nom,
+          email: this.personnelForm.email,
+          password: this.personnelForm.password,
+          actif: true,
+          role: 'PREPARATEUR'      as const
+        };
+        console.log('Preparateur payload:', payload);
+        await this.userService.addPreparateur(payload);
+      }
+      this.showPersonnelForm.set(false);
+      this.personnelForm = { nom: '', email: '', password: '', vehicule: '' };
+      await this.loadAll();
+      this.showToast('Personnel ajouté');
+    } catch (e: any) {
+      console.error('Error adding personnel:', e);
+      this.showToast(e?.error?.message || 'Erreur lors de l\'ajout');
     }
-    this.showPersonnelForm.set(false);
-    this.personnelForm = { nom: '', email: '', password: '', vehicule: '' };
-    await this.loadAll();
-    this.showToast('Personnel ajouté');
-
   }
 
   async deleteUser(id: number) {
@@ -149,11 +168,16 @@ export class Admin implements OnInit {
   }
 
   async addProduit() {
+    const { categorieId, ...rest } = this.produitForm;
     const payload = {
-      ...this.produitForm,
-      prix: +this.produitForm.prix,
-      stock: +this.produitForm.stock,
-      categorie: { id: +this.produitForm.categorieId }
+      ...rest,
+      prix: +this.produitForm.prix,       // string → number
+      stock: +this.produitForm.stock,     // string → number
+      promotion: 0,
+      tauxReduction: 0,
+      note: 0,
+      nombreAvis: 0,
+      categorie: { id: +categorieId }
     };
     await this.produitService.addProduit(payload);
     this.showProduitForm.set(false);
@@ -169,6 +193,60 @@ export class Admin implements OnInit {
       this.showToast('Produit supprimé');
     } catch {
       this.showToast('Erreur suppression');
+    }
+  }
+
+  openEdit(p: Produit) {
+    this.editingProduit.set(p);
+    this.editForm = {
+      nom: p.nom,
+      description: p.description || '',
+      prix: p.prix,
+      stock: p.stock,
+      imageUrl: p.imageUrl || '',
+      categorieId: p.categorie?.id || '',
+      promotion: p.promotion || 0,
+      tauxReduction: p.tauxReduction || 0,
+      note: p.note || 0,
+      nombreAvis: p.nombreAvis || 0
+    };
+  }
+
+  closeEdit() {
+    this.editingProduit.set(null);
+    this.editForm = {};
+  }
+
+  async saveEdit() {
+    const p = this.editingProduit();
+    if (!p) return;
+
+    if (!this.editForm.categorieId) {
+      this.showToast('Veuillez sélectionner une catégorie');
+      return;
+    }
+
+    const { categorieId, ...rest } = this.editForm;
+    const payload = {
+      nom: rest.nom,
+      description: rest.description || '',
+      imageUrl: rest.imageUrl || '',
+      prix: +rest.prix || 0,
+      stock: +rest.stock || 0,
+      promotion: +rest.promotion || 0,
+      tauxReduction: +rest.tauxReduction || 0,
+      note: +rest.note || 0,
+      nombreAvis: +rest.nombreAvis || 0,
+      categorie: { id: +categorieId }
+    };
+
+    try {
+      await this.produitService.updateProduit(p.id, payload);
+      this.closeEdit();
+      await this.loadAll();
+      this.showToast('Produit modifié avec succès');
+    } catch (e: any) {
+      this.showToast(e?.error?.message || 'Erreur lors de la modification');
     }
   }
 
@@ -192,7 +270,7 @@ export class Admin implements OnInit {
     } catch (e: any) {
 
       this.showToast(
-         'Impossible de supprimer cette catégorie'
+        'Impossible de supprimer cette catégorie'
       );
 
     }

@@ -15,7 +15,7 @@
             </div>
             <div class="kpi-info">
                 <p>Chiffre d'affaires</p>
-                <h3>{{chiffreAffaires() | number:'1.2-2'}}€</h3>
+                <h3>{{chiffreAffaires() | number:'1.2-2'}} TND</h3>
                 <span>Total des commandes</span>
             </div>
         </div>
@@ -94,7 +94,7 @@
                         <td class="ref">{{c.reference}}</td>
                         <td>{{c.dateCommande | date:'dd/MM/yyyy'}}</td>
                         <td>{{c.client?.nom}}</td>
-                        <td class="amount">{{c.montantTotal | number:'1.2-2'}}€</td>
+                        <td class="amount">{{c.montantTotal | number:'1.2-2'}} TND</td>
                         <td><span [class]="statutClass(c.statutCommande)">{{c.statutCommande}}</span></td>
                         <td>{{c.livreur?.nom || '—'}}</td>
                         <td class="actions-cell">
@@ -162,8 +162,8 @@
                 <input id="imageUrl" placeholder="URL image" [(ngModel)]="produitForm.imageUrl" class="form-inp"
                     style="grid-column: span 2">
                 <label for="description">Description</label>
-                <textarea id="description" placeholder="Description" [(ngModel)]="produitForm.description" class="form-inp" rows="2"
-                    style="grid-column: span 2"></textarea>
+                <textarea id="description" placeholder="Description" [(ngModel)]="produitForm.description"
+                    class="form-inp" rows="2" style="grid-column: span 2"></textarea>
             </div>
             <div class="form-actions">
                 <button class="btn-action green" (click)="addProduit()">Enregistrer</button>
@@ -189,15 +189,25 @@
                         <td><img [src]="p.imageUrl" [alt]="p.nom" class="table-img"></td>
                         <td class="fw-bold">{{p.nom}}</td>
                         <td>{{p.categorie?.nom}}</td>
-                        <td class="amount">{{p.prix | number:'1.2-2'}}€</td>
+                        <td class="amount">{{p.prix | number:'1.2-2'}} TND</td>
                         <td [class.low-stock]="p.stock < 5">{{p.stock}}</td>
-                        <td>
+                        <td class="actions-cell">
+                            <button class="btn-action orange" (click)="openEdit(p)">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                                    class="bi bi-pencil" viewBox="0 0 16 16">
+                                    <path
+                                        d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                                </svg>
+                                Modifier
+                            </button>
                             <button class="btn-action red" (click)="deleteProduit(p.id)">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
                                     class="bi bi-trash3" viewBox="0 0 16 16">
                                     <path
                                         d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
-                                </svg> </button>
+                                </svg>
+                                Supprimer
+                            </button>
                         </td>
                     </tr>
                     }
@@ -357,5 +367,130 @@
         <path
             d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
     </svg> {{toast()}}
+</div>
+}
+
+
+
+@if (editingProduit()) {
+<div class="modal-backdrop" (click)="closeEdit()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+        <div class="modal-header">
+            <h3>Modifier le produit</h3>
+            <button class="modal-close" (click)="closeEdit()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Preview -->
+        <div class="modal-preview">
+            @if (editForm.imageUrl) {
+            <img [src]="editForm.imageUrl" alt="preview" class="preview-img">
+            } @else {
+            <div class="preview-placeholder">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-image"
+                    viewBox="0 0 16 16">
+                    <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                    <path
+                        d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z" />
+                </svg>
+                <span>Aperçu image</span>
+            </div>
+            }
+            <div class="preview-info">
+                <p class="preview-name">{{editForm.nom || 'Nom du produit'}}</p>
+                <p class="preview-price">{{editForm.prix || 0 | number:'1.2-2'}} TND</p>
+                <p class="preview-stock" [class.low]="editForm.stock < 5">
+                    Stock : {{editForm.stock || 0}}
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-grid">
+
+                <div class="field-group">
+                    <label>Nom du produit *</label>
+                    <input class="form-inp" [(ngModel)]="editForm.nom" placeholder="Nom du produit">
+                </div>
+
+                <div class="field-group">
+                    <label>Catégorie *</label>
+                    <select class="form-inp" [(ngModel)]="editForm.categorieId">
+                        <option value="">Choisir...</option>
+                        @for (cat of categories(); track cat.id) {
+                        <option [value]="cat.id">{{cat.nom}}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label>Prix (TND) *</label>
+                    <div class="input-with-icon">
+                        <span class="input-prefix">TND</span>
+                        <input type="number" class="form-inp with-prefix" [(ngModel)]="editForm.prix" placeholder="0.00"
+                            min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Stock *</label>
+                    <div class="input-with-icon">
+                        <span class="input-prefix">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor"
+                                class="bi bi-box-seam" viewBox="0 0 16 16">
+                                <path
+                                    d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z" />
+                            </svg>
+                        </span>
+                        <input type="number" class="form-inp with-prefix" [(ngModel)]="editForm.stock" placeholder="0"
+                            min="0">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Promotion (%)</label>
+                    <input type="number" class="form-inp" [(ngModel)]="editForm.promotion" placeholder="0" min="0"
+                        max="100">
+                </div>
+
+                <div class="field-group">
+                    <label>Taux de réduction (%)</label>
+                    <input type="number" class="form-inp" [(ngModel)]="editForm.tauxReduction" placeholder="0" min="0"
+                        max="100">
+                </div>
+
+                <div class="field-group" style="grid-column: span 2">
+                    <label>URL de l'image</label>
+                    <input class="form-inp" [(ngModel)]="editForm.imageUrl" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="field-group" style="grid-column: span 2">
+                    <label>Description</label>
+                    <textarea class="form-inp" [(ngModel)]="editForm.description" rows="3"
+                        placeholder="Description du produit..."></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-action gray" (click)="closeEdit()">Annuler</button>
+            <button class="btn-action green" (click)="saveEdit()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                    class="bi bi-check-lg me-1" viewBox="0 0 16 16">
+                    <path
+                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z" />
+                </svg>
+                Enregistrer les modifications
+            </button>
+        </div>
+
+    </div>
 </div>
 }

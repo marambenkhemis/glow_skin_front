@@ -38,19 +38,19 @@ export class UserService {
     return firstValueFrom(this.http.get<any[]>(`${this.api}/preparateurs`));
   }
 
-  addLivreur(l: Livreur): Promise<any> {
+  addLivreur(l: Partial<Livreur>): Promise<any> {
     return firstValueFrom(this.http.post(`${this.api}/livreurs`, l));
   }
 
-  updateLivreur(id: number, l: Livreur): Promise<any> {
+  updateLivreur(id: number, l: Partial<Livreur>): Promise<any> {
     return firstValueFrom(this.http.put(`${this.api}/livreurs/${id}`, l));
   }
 
-  addPreparateur(p: Preparateur): Promise<any> {
+  addPreparateur(p: Partial<Preparateur>): Promise<any> {
     return firstValueFrom(this.http.post(`${this.api}/preparateurs`, p));
   }
 
-  updatePreparateur(id: number, p: Preparateur): Promise<any> {
+  updatePreparateur(id: number, p: Partial<Preparateur>): Promise<any> {
     return firstValueFrom(this.http.put(`${this.api}/preparateurs/${id}`, p));
   }
 

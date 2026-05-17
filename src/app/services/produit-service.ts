@@ -21,14 +21,14 @@ export class ProduitService {
   }
 
   getByCategorie(catId: number): Promise<Produit[]> {
-    return firstValueFrom(this.http.get<Produit[]>(`${this.api}/categorie/${catId}`));
+    return firstValueFrom(this.http.get<Produit[]>(`${this.api}/bycategorie/${catId}`));
   }
 
   search(nom: string): Promise<Produit[]> {
     return firstValueFrom(this.http.get<Produit[]>(`${this.api}/nom?nom=${nom}`));
   }
 
-  addProduit(p: Produit): Promise<Produit> {
+  addProduit(p: Partial<Produit>): Promise<Produit> {
     return firstValueFrom(this.http.post<Produit>(this.api, p));
   }
 
