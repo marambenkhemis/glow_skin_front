@@ -11,16 +11,16 @@ import { AuthService } from '../../services/auth-service';
 })
 export class PreparateurDashboard implements OnInit {
   private commandeSvc = inject(CommandeService);
-  private prep=inject(AuthService);
+  private prep = inject(AuthService);
   // Hard-coded — replace with AuthService
   readonly PREP_ID = Number(this.prep.getUser()?.id);
- 
+
   commandes = signal<Commande[]>([]);
   loading = signal(true);
   actionLoading = signal<number | null>(null);
   erreur = signal('');
   activeTab = signal<'EN_ATTENTE' | 'EN_PREPARATION' | 'PRETE'>('EN_ATTENTE');
- 
+
   enAttente = computed(() =>
     this.commandes().filter(c => c.statutCommande === 'EN_ATTENTE')
   );
@@ -30,19 +30,19 @@ export class PreparateurDashboard implements OnInit {
   pretes = computed(() =>
     this.commandes().filter(c => c.statutCommande === 'PRETE')
   );
- 
+
   currentList = computed(() => {
     switch (this.activeTab()) {
-      case 'EN_ATTENTE':    return this.enAttente();
+      case 'EN_ATTENTE': return this.enAttente();
       case 'EN_PREPARATION': return this.enPreparation();
-      case 'PRETE':         return this.pretes();
+      case 'PRETE': return this.pretes();
     }
   });
- 
+
   async ngOnInit() {
     await this.charger();
   }
- 
+
   async charger() {
     this.loading.set(true);
     try {
@@ -52,7 +52,7 @@ export class PreparateurDashboard implements OnInit {
         this.commandeSvc.getByStatut('EN_ATTENTE' as StatutCommande),
       ]);
       // Merge, deduplicate by id
-      const map = new Map <number, Commande>();
+      const map = new Map<number, Commande>();
       [...miennes, ...enAttente].forEach(c => map.set(c.id, c));
       this.commandes.set(Array.from(map.values()));
     } catch {
@@ -61,7 +61,7 @@ export class PreparateurDashboard implements OnInit {
       this.loading.set(false);
     }
   }
- 
+
   async prendreEnCharge(id: number) {
     this.actionLoading.set(id);
     try {
@@ -75,7 +75,7 @@ export class PreparateurDashboard implements OnInit {
       this.actionLoading.set(null);
     }
   }
- 
+
   async marquerPrete(id: number) {
     this.actionLoading.set(id);
     try {
@@ -88,12 +88,12 @@ export class PreparateurDashboard implements OnInit {
       this.actionLoading.set(null);
     }
   }
- 
+
   setTab(tab: 'EN_ATTENTE' | 'EN_PREPARATION' | 'PRETE') {
     this.activeTab.set(tab);
     this.erreur.set('');
   }
- 
+
   statutLabel(s: string): string {
     const map: Record<string, string> = {
       EN_ATTENTE: 'En attente',

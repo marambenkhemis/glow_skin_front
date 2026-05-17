@@ -109,11 +109,11 @@
       </div>
       <div class="summary-row">
         <span>Livraison</span>
-        <span class="free">Gratuite</span>
+        <span class="free">7.00 TND</span>
       </div>
       <div class="summary-row total-row">
         <span>Total</span>
-        <strong>{{ panier.total() | currency : 'TND' : 'symbol' : '1.2-2' }}</strong>
+        <strong>{{ panier.total()+7 | currency : 'TND' : 'symbol' : '1.2-2' }}</strong>
       </div>
 
       <div class="field-group">
@@ -159,9 +159,7 @@
   } }
 </div>
 
-<!-- ╔══════════════════════════════════════╗ -->
-<!-- ║         PAYMENT MODAL               ║ -->
-<!-- ╚══════════════════════════════════════╝ -->
+
 @if (showPayment()) {
 <div class="pay-backdrop" (click)="fermerPaiement()">
   <div class="pay-modal" (click)="$event.stopPropagation()">
