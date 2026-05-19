@@ -345,3 +345,28 @@
     box-shadow: none;
     transform: none;
 }
+
+.product-card.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.product-card.disabled:hover {
+    transform: none;
+}
+
+.product-card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.product-card.disabled:hover {
+    transform: none;
+}
+
+.product-name.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}

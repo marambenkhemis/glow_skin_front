@@ -25,7 +25,7 @@ export class Catalogue implements OnInit {
   categories = signal<Categorie[]>([]);
   selectedCat = signal<Categorie | null>(null);
   loading = signal(true);
-  maxPrix = 200;
+  maxPrix = 500;
   draggingId = signal<number | null>(null);
 
   // Drop zone state
@@ -64,14 +64,13 @@ export class Catalogue implements OnInit {
   getQuantiteInPanier(produitId: number): number {
     return this.panier.items().find(i => i.produit.id === produitId)?.quantite ?? 0;
   }
-  // ── Cart ─────────────────────────────────────────────────────────────────────
   addToCart(p: Produit) {
     this.panier.ajouter(p);
     this.showToastMsg(`${p.nom} ajouté au panier !`);
   }
 
-  // ── Native drag ───────────────────────────────────────────────────────────────
   onDragStart(e: DragEvent, p: Produit) {
+    if (p.stock <= 0) return;
     e.dataTransfer?.setData('produit', JSON.stringify(p));
     e.dataTransfer!.effectAllowed = 'copy';
     this.draggingId.set(p.id);

@@ -184,3 +184,9 @@
     font-size: 1.2rem;
     color: var(--primary);
 }
+
+.add-cart-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #ccc;
+}
