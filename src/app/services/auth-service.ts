@@ -12,7 +12,7 @@ export class AuthService {
   private http = inject(HttpClient);
 
   login(data: LoginRequest): Promise<Utilisateur> {
-    return firstValueFrom(this.http.post<Utilisateur>(`${this.api}/login`, data)); //firstValueFrom est utilisé pour convertir un Observable en une Promise.
+    return firstValueFrom(this.http.post<Utilisateur>(`${this.api}/login`, data)); 
   }
 
   register(data: Client): Promise<Utilisateur> {

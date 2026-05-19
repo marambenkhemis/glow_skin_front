@@ -13,7 +13,6 @@ import { AuthService } from '../../services/auth-service';
 export class LivreurDashboard implements OnInit {
   private commandeSvc = inject(CommandeService);
  private livreur=inject(AuthService);
-  // Hard-coded — replace with AuthService
   readonly LIVREUR_ID = Number(this.livreur.getUser()?.id) ;
  
   commandes = signal<Commande[]>([]);
@@ -22,7 +21,7 @@ export class LivreurDashboard implements OnInit {
   erreur = signal('');
   activeTab = signal<'PRETE' | 'EN_LIVRAISON' | 'LIVREE'>('PRETE');
  
-  // Confirm-delivery modal state
+  
   modalCmd = signal<Commande | null>(null);
  
   pretes = computed(() =>

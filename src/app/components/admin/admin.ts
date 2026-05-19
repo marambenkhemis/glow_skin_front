@@ -132,9 +132,9 @@ export class Admin implements OnInit {
           email: this.personnelForm.email,
           password: this.personnelForm.password,
           vehicule: this.personnelForm.vehicule || '',
-          disponibilite: true,        // ← disponible not disponibilite
+          disponibilite: true,        
           actif: true,
-          role: 'LIVREUR'  as const        // ← required for Jackson @JsonTypeInfo
+          role: 'LIVREUR'  as const        
         };
         console.log('Livreur payload:', payload);
         await this.userService.addLivreur(payload);
@@ -171,8 +171,8 @@ export class Admin implements OnInit {
     const { categorieId, ...rest } = this.produitForm;
     const payload = {
       ...rest,
-      prix: +this.produitForm.prix,       // string → number
-      stock: +this.produitForm.stock,     // string → number
+      prix: +this.produitForm.prix,      
+      stock: +this.produitForm.stock,     
       promotion: 0,
       tauxReduction: 0,
       note: 0,

@@ -1,4 +1,3 @@
-<!-- Hero -->
 <section class="hero">
   <div class="hero-content">
     <p class="hero-tag">✦ Mon Panier</p>
@@ -8,7 +7,6 @@
 </section>
 
 <div class="panier-layout">
-  <!-- Confirmation -->
   @if (confirmation()) {
   <div class="confirm-card">
     <div class="confirm-icon">
@@ -29,10 +27,7 @@
     <p>Merci pour votre achat. Vous serez notifié(e) de son avancement.</p>
     <a class="btn-back" [routerLink]="['/catalogue']">Continuer mes achats</a>
   </div>
-  } @else {
-
-  <!-- Panier vide -->
-  @if (panier.count() === 0) {
+  } @else { @if (panier.count() === 0) {
   <div class="empty-state">
     <div class="empty-icon"></div>
     <h2>Votre panier est vide</h2>
@@ -41,7 +36,6 @@
   </div>
   } @else {
 
-  <!-- Items -->
   <div class="items-col">
     <h2 class="section-title">Articles ({{ panier.count() }})</h2>
 
@@ -98,7 +92,6 @@
     <button class="btn-clear" (click)="panier.vider()">Vider le panier</button>
   </div>
 
-  <!-- Résumé + commande -->
   <aside class="summary-col">
     <div class="summary-card">
       <h3>Résumé</h3>
@@ -113,7 +106,7 @@
       </div>
       <div class="summary-row total-row">
         <span>Total</span>
-        <strong>{{ panier.total()+7 | currency : 'TND' : 'symbol' : '1.2-2' }}</strong>
+        <strong>{{ panier.total() + 7 | currency : 'TND' : 'symbol' : '1.2-2' }}</strong>
       </div>
 
       <div class="field-group">
@@ -131,7 +124,6 @@
       <p class="err-msg">{{ erreur() }}</p>
       }
 
-      <!-- Opens payment modal instead of submitting directly -->
       <button class="btn-order" [disabled]="!adresse().trim()" (click)="ouvrirPaiement()">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -159,11 +151,9 @@
   } }
 </div>
 
-
 @if (showPayment()) {
 <div class="pay-backdrop" (click)="fermerPaiement()">
   <div class="pay-modal" (click)="$event.stopPropagation()">
-    <!-- Header -->
     <div class="pay-header">
       <div class="pay-header-icon">
         <svg
@@ -197,7 +187,6 @@
       </button>
     </div>
 
-    <!-- Order recap -->
     <div class="pay-recap">
       <span class="pay-recap-label">Total à régler</span>
       <span class="pay-recap-amount">{{
@@ -205,9 +194,7 @@
       }}</span>
     </div>
 
-    <!-- Payment options -->
     <div class="pay-options">
-      <!-- Cash -->
       <label class="pay-option" [class.selected]="modePaiement() === 'ESPECES'">
         <input
           type="radio"
@@ -249,7 +236,6 @@
         </div>
       </label>
 
-      <!-- Card -->
       <label class="pay-option" [class.selected]="modePaiement() === 'CARTE'">
         <input
           type="radio"
@@ -290,7 +276,6 @@
         </div>
       </label>
 
-      <!-- Bank transfer -->
       <label class="pay-option" [class.selected]="modePaiement() === 'VIREMENT'">
         <input
           type="radio"
@@ -352,7 +337,6 @@
       </button>
     </div>
 
-    <!-- Security note -->
     <p class="pay-secure">
       <svg
         xmlns="http://www.w3.org/2000/svg"

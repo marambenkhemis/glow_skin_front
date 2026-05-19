@@ -12,7 +12,6 @@ import { AuthService } from '../../services/auth-service';
 export class PreparateurDashboard implements OnInit {
   private commandeSvc = inject(CommandeService);
   private prep = inject(AuthService);
-  // Hard-coded — replace with AuthService
   readonly PREP_ID = Number(this.prep.getUser()?.id);
 
   commandes = signal<Commande[]>([]);
@@ -46,12 +45,10 @@ export class PreparateurDashboard implements OnInit {
   async charger() {
     this.loading.set(true);
     try {
-      // Load orders assigned to this preparateur + pending ones
       const [miennes, enAttente] = await Promise.all([
         this.commandeSvc.getByPreparateur(this.PREP_ID),
         this.commandeSvc.getByStatut('EN_ATTENTE' as StatutCommande),
       ]);
-      // Merge, deduplicate by id
       const map = new Map<number, Commande>();
       [...miennes, ...enAttente].forEach(c => map.set(c.id, c));
       this.commandes.set(Array.from(map.values()));

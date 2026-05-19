@@ -23,8 +23,6 @@ export class Panier {
   loading = signal(false);
   confirmation = signal<number | null>(null);
   erreur = signal('');
-
-  // Hard-coded client id — replace with your AuthService value
   readonly CLIENT_ID = Number(this.client.getUser()?.id);
   ouvrirPaiement(): void {
     if (this.panier.count() === 0 || !this.adresse().trim()) return;

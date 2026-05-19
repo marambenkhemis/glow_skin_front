@@ -1,4 +1,3 @@
-<!-- Hero -->
 <section class="dash-hero prep-hero">
   <div class="hero-orb"></div>
   <div class="hero-orb hero-orb-2"></div>
@@ -39,7 +38,6 @@
 </section>
 
 <div class="dash-layout">
-  <!-- Tabs -->
   <div class="dash-tabs">
     <button
       class="dash-tab"
@@ -88,18 +86,12 @@
 
   @if (erreur()) {
   <div class="dash-error">{{ erreur() }}</div>
-  }
-
-  <!-- Loading -->
-  @if (loading()) {
+  } @if (loading()) {
   <div class="dash-loading">
     <div class="dash-spinner"></div>
     <p>Chargement des commandes…</p>
   </div>
-  } @else {
-
-  <!-- Empty -->
-  @if (currentList().length === 0) {
+  } @else { @if (currentList().length === 0) {
   <div class="dash-empty">
     <div class="dash-empty-icon">
       @if (activeTab() === 'EN_ATTENTE') {
@@ -157,7 +149,6 @@
   </div>
   } @else {
 
-  <!-- Cards grid -->
   <div class="cmd-grid">
     @for (cmd of currentList(); track cmd.id) {
     <div class="cmd-card" [class.card-loading]="actionLoading() === cmd.id">
@@ -186,7 +177,6 @@
         {{ cmd.adresseLivraison }}
       </div>
 
-      <!-- Items -->
       <div class="cmd-items">
         @for (ligne of cmd.lignes; track ligne.produitId) {
         <div class="cmd-item">
