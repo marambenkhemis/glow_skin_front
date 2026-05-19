@@ -7,7 +7,6 @@
   --border: #e5e7eb;
 }
 
-/* Reuse hero styles from your existing CSS */
 .hero {
   background: linear-gradient(135deg, #5def92 0%, #22c55e 50%, #4ade80 100%);
   padding: 20px 50px;
@@ -75,7 +74,6 @@
   backdrop-filter: blur(4px);
 }
 
-/* ── Layout ──────────────────────────────────────────────────────────────── */
 .panier-layout {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -92,7 +90,6 @@
   }
 }
 
-/* ── Section title ───────────────────────────────────────────────────────── */
 .section-title {
   font-size: 1.1rem;
   font-weight: 700;
@@ -100,7 +97,6 @@
   margin-bottom: 16px;
 }
 
-/* ── Panier item ─────────────────────────────────────────────────────────── */
 .panier-item {
   display: flex;
   align-items: center;
@@ -230,7 +226,6 @@
   color: #ef4444;
 }
 
-/* ── Summary card ────────────────────────────────────────────────────────── */
 .summary-card {
   background: white;
   border-radius: 20px;
@@ -273,7 +268,6 @@
   color: var(--primary);
 }
 
-/* Field */
 .field-group {
   margin-bottom: 16px;
 }
@@ -371,7 +365,6 @@
   color: var(--primary);
 }
 
-/* ── Empty / Confirm ─────────────────────────────────────────────────────── */
 .empty-state,
 .confirm-card {
   grid-column: 1 / -1;
@@ -418,9 +411,6 @@
 .btn-back:hover {
   opacity: 0.88;
 }
-/* ══════════════════════════════════════════
-   PAYMENT MODAL
-══════════════════════════════════════════ */
 
 .pay-backdrop {
   position: fixed;
@@ -465,7 +455,6 @@
   }
 }
 
-/* Header */
 .pay-header {
   display: flex;
   align-items: center;
@@ -517,7 +506,6 @@
   color: var(--primary);
 }
 
-/* Recap amount */
 .pay-recap {
   display: flex;
   justify-content: space-between;
@@ -540,7 +528,6 @@
   color: var(--primary);
 }
 
-/* Options */
 .pay-options {
   padding: 16px 24px;
   display: flex;
@@ -634,7 +621,6 @@
   color: white;
 }
 
-/* Actions */
 .pay-actions {
   display: flex;
   gap: 10px;
@@ -692,7 +678,6 @@
   box-shadow: none;
 }
 
-/* Security note */
 .pay-secure {
   display: flex;
   align-items: center;

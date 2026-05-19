@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { CommandeService } from '../../services/commande-service';
 import { Commande, StatutCommande } from '../../models/commande';
 import { AuthService } from '../../services/auth-service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-preparateur-dashboard',
   imports: [DatePipe],
@@ -12,8 +13,8 @@ import { AuthService } from '../../services/auth-service';
 export class PreparateurDashboard implements OnInit {
   private commandeSvc = inject(CommandeService);
   private prep = inject(AuthService);
-  // Hard-coded — replace with AuthService
   readonly PREP_ID = Number(this.prep.getUser()?.id);
+  private router=inject(Router)
 
   commandes = signal<Commande[]>([]);
   loading = signal(true);
@@ -46,12 +47,10 @@ export class PreparateurDashboard implements OnInit {
   async charger() {
     this.loading.set(true);
     try {
-      // Load orders assigned to this preparateur + pending ones
       const [miennes, enAttente] = await Promise.all([
         this.commandeSvc.getByPreparateur(this.PREP_ID),
         this.commandeSvc.getByStatut('EN_ATTENTE' as StatutCommande),
       ]);
-      // Merge, deduplicate by id
       const map = new Map<number, Commande>();
       [...miennes, ...enAttente].forEach(c => map.set(c.id, c));
       this.commandes.set(Array.from(map.values()));
@@ -104,5 +103,10 @@ export class PreparateurDashboard implements OnInit {
       ANNULEE: 'Annulée',
     };
     return map[s] ?? s;
+  }
+
+    logout(){
+    this.prep.logout();
+    this.router.navigate(['/login']);
   }
 }

@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { CommandeService } from '../../services/commande-service';
 import { Commande, StatutCommande } from '../../models/commande';
 import { AuthService } from '../../services/auth-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-livreur-dashboard',
@@ -13,7 +14,7 @@ import { AuthService } from '../../services/auth-service';
 export class LivreurDashboard implements OnInit {
   private commandeSvc = inject(CommandeService);
  private livreur=inject(AuthService);
-  // Hard-coded — replace with AuthService
+ private router=inject(Router)
   readonly LIVREUR_ID = Number(this.livreur.getUser()?.id) ;
  
   commandes = signal<Commande[]>([]);
@@ -22,7 +23,7 @@ export class LivreurDashboard implements OnInit {
   erreur = signal('');
   activeTab = signal<'PRETE' | 'EN_LIVRAISON' | 'LIVREE'>('PRETE');
  
-  // Confirm-delivery modal state
+  
   modalCmd = signal<Commande | null>(null);
  
   pretes = computed(() =>
@@ -117,5 +118,10 @@ export class LivreurDashboard implements OnInit {
       ANNULEE: 'Annulée',
     };
     return map[s] ?? s;
+  }
+
+  logout(){
+    this.livreur.logout();
+    this.router.navigate(['/login']);
   }
 }

@@ -1,4 +1,3 @@
-import { Admin } from "../components/admin/admin";
 import { Categorie } from "./categorie";
 
 export interface Produit {

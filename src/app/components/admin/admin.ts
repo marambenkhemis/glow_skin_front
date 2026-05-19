@@ -10,13 +10,15 @@ import { Client, Livreur, Preparateur, Utilisateur } from '../../models/utilisat
 import { Navbar } from '../navbar/navbar';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth-service';
+import { Router } from '@angular/router';
 
 
 type Tab = | 'commandes' | 'produits' | 'categories' | 'clients' | 'personnel';
 
 @Component({
   selector: 'app-admin',
-  imports: [Navbar, DecimalPipe, DatePipe, FormsModule],
+  imports: [DecimalPipe, DatePipe, FormsModule],
   templateUrl: './admin.html',
   styleUrl: './admin.css',
 })
@@ -25,6 +27,8 @@ export class Admin implements OnInit {
   private produitService = inject(ProduitService)
   private categorieService = inject(CategorieService)
   private userService = inject(UserService)
+  private authService = inject(AuthService)
+  private router = inject(Router)
 
 
 
@@ -132,9 +136,9 @@ export class Admin implements OnInit {
           email: this.personnelForm.email,
           password: this.personnelForm.password,
           vehicule: this.personnelForm.vehicule || '',
-          disponibilite: true,        // ← disponible not disponibilite
+          disponibilite: true,
           actif: true,
-          role: 'LIVREUR'  as const        // ← required for Jackson @JsonTypeInfo
+          role: 'LIVREUR' as const
         };
         console.log('Livreur payload:', payload);
         await this.userService.addLivreur(payload);
@@ -144,7 +148,7 @@ export class Admin implements OnInit {
           email: this.personnelForm.email,
           password: this.personnelForm.password,
           actif: true,
-          role: 'PREPARATEUR'      as const
+          role: 'PREPARATEUR' as const
         };
         console.log('Preparateur payload:', payload);
         await this.userService.addPreparateur(payload);
@@ -171,8 +175,8 @@ export class Admin implements OnInit {
     const { categorieId, ...rest } = this.produitForm;
     const payload = {
       ...rest,
-      prix: +this.produitForm.prix,       // string → number
-      stock: +this.produitForm.stock,     // string → number
+      prix: +this.produitForm.prix,
+      stock: +this.produitForm.stock,
       promotion: 0,
       tauxReduction: 0,
       note: 0,
@@ -279,6 +283,12 @@ export class Admin implements OnInit {
   async toggleActif(id: number) {
     await this.userService.toggleActif(id);
     await this.loadAll();
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+
   }
 
 

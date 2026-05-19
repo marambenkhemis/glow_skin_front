@@ -27,12 +27,10 @@ export class Catalogue implements OnInit {
   loading = signal(true);
   maxPrix = 500;
   draggingId = signal<number | null>(null);
+  dropzoneActive = signal(false);  
+  dropSuccess = signal(false);     
 
-  // Drop zone state
-  dropzoneActive = signal(false);  // cursor hovering the drop zone
-  dropSuccess = signal(false);     // briefly true after a successful drop
-
-  // Toast
+  
   toastMsg = signal('');
   toastVisible = signal(false);
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
@@ -80,7 +78,6 @@ export class Catalogue implements OnInit {
     this.draggingId.set(null);
   }
 
-  // ── Drop zone handlers ────────────────────────────────────────────────────────
   onDropzoneOver(e: DragEvent) {
     e.preventDefault();
     e.dataTransfer!.dropEffect = 'copy';
@@ -103,11 +100,11 @@ export class Catalogue implements OnInit {
       this.showToastMsg(`${produit.nom} ajouté au panier !`);
       setTimeout(() => this.dropSuccess.set(false), 1200);
     } catch {
-      // ignore malformed payload
+      
     }
   }
 
-  // ── Toast ─────────────────────────────────────────────────────────────────────
+
   showToastMsg(msg: string) {
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastMsg.set(msg);
@@ -115,7 +112,7 @@ export class Catalogue implements OnInit {
     this.toastTimer = setTimeout(() => this.toastVisible.set(false), 2800);
   }
 
-  // ── Stars ─────────────────────────────────────────────────────────────────────
+  
   getStars(note: number): boolean[] {
     return Array.from({ length: 5 }, (_, i) => i < Math.round(note));
   }

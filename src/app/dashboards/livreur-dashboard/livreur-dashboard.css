@@ -1,17 +1,11 @@
-/* ══════════════════════════════════════════════
-   Import shared dashboard base styles from
-   dashboard-preparateur.css, then add overrides
-══════════════════════════════════════════════ */
-
-/* Livreur hero — slightly different teal-green angle */
 .livr-hero {
   background: linear-gradient(135deg, #5def92 0%, #22c55e 50%, #4ade80 100%);
 }
 
-/* ── Extra tab dots ── */
 .dot-indigo {
   background: #6366f1;
 }
+
 .dot-gray {
   background: #9ca3af;
 }
@@ -21,7 +15,6 @@
   color: #4338ca;
 }
 
-/* ── Delivery address block (more prominent than prep) ── */
 .livr-adresse {
   display: flex;
   align-items: flex-start;
@@ -63,7 +56,6 @@
   line-height: 1.4;
 }
 
-/* Payment mode chip */
 .livr-paiement {
   display: inline-flex;
   align-items: center;
@@ -77,7 +69,6 @@
   margin-bottom: 14px;
 }
 
-/* ── Livreur action buttons ── */
 .btn-livr-take {
   background: #e0e7ff;
   color: #4338ca;
@@ -111,7 +102,6 @@
   color: #166534;
 }
 
-/* ── Confirmation modal extras ── */
 .confirm-modal {
   max-width: 420px;
 }
@@ -167,12 +157,6 @@
   color: white;
   transform: translateY(-1px);
 }
-
-/* ══════════════════════════════════════════════
-     Re-declare shared styles so this file works
-     standalone (no @import needed in Angular).
-     These mirror dashboard-preparateur.css exactly.
-  ══════════════════════════════════════════════ */
 
 .dash-hero {
   padding: 28px 48px 32px;
@@ -253,17 +237,20 @@
   align-items: center;
   gap: 2px;
 }
+
 .dash-stat-val {
   font-size: 1.5rem;
   font-weight: 800;
   color: white;
   line-height: 1;
 }
+
 .dash-stat-lbl {
   font-size: 11px;
   color: rgba(255, 255, 255, 0.75);
   font-weight: 500;
 }
+
 .dash-stat-sep {
   width: 1px;
   height: 36px;
@@ -301,10 +288,12 @@
   transition: all 0.18s;
   border-radius: 6px 6px 0 0;
 }
+
 .dash-tab:hover {
   color: var(--text);
   background: var(--primary-lighter);
 }
+
 .dash-tab.active {
   color: var(--primary);
   border-bottom-color: var(--primary);
@@ -315,12 +304,15 @@
   height: 7px;
   border-radius: 50%;
 }
+
 .dot-warning {
   background: #f59e0b;
 }
+
 .dot-blue {
   background: #3b82f6;
 }
+
 .dot-green {
   background: #22c55e;
 }
@@ -335,6 +327,7 @@
   min-width: 20px;
   text-align: center;
 }
+
 .tab-badge.badge-green {
   background: var(--primary-light);
   color: var(--primary);
@@ -352,6 +345,7 @@
   display: flex;
   align-items: center;
 }
+
 .dash-refresh:hover {
   background: var(--primary-lighter);
   border-color: var(--primary-light);
@@ -386,6 +380,7 @@
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -397,10 +392,12 @@
   padding: 80px 0;
   color: var(--text-muted);
 }
+
 .dash-empty-icon {
   font-size: 3rem;
   margin-bottom: 12px;
 }
+
 .dash-empty p {
   font-size: 15px;
 }
@@ -419,11 +416,13 @@
   transition: all 0.22s;
   animation: cardIn 0.25s ease both;
 }
+
 .cmd-card:hover {
   border-color: var(--primary-light);
   box-shadow: 0 8px 30px rgba(22, 163, 74, 0.1);
   transform: translateY(-2px);
 }
+
 .cmd-card.card-loading {
   opacity: 0.6;
   pointer-events: none;
@@ -434,6 +433,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -446,46 +446,56 @@
   align-items: flex-start;
   margin-bottom: 12px;
 }
+
 .cmd-id-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .cmd-id {
   font-size: 1rem;
   font-weight: 800;
   color: var(--text);
 }
+
 .cmd-statut {
   font-size: 11px;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 20px;
 }
+
 .statut-EN_ATTENTE {
   background: #fef3c7;
   color: #92400e;
 }
+
 .statut-EN_PREPARATION {
   background: #dbeafe;
   color: #1d4ed8;
 }
+
 .statut-PRETE {
   background: #dcfce7;
   color: #166534;
 }
+
 .statut-EN_LIVRAISON {
   background: #e0e7ff;
   color: #4338ca;
 }
+
 .statut-LIVREE {
   background: #f0fdf4;
   color: #15803d;
 }
+
 .statut-ANNULEE {
   background: #fef2f2;
   color: #dc2626;
 }
+
 .cmd-date {
   font-size: 12px;
   color: var(--text-muted);
@@ -499,15 +509,18 @@
   flex-direction: column;
   gap: 6px;
 }
+
 .cmd-item {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
 }
+
 .cmd-item-name {
   color: var(--text);
   font-weight: 500;
 }
+
 .cmd-item-qty {
   color: var(--text-muted);
   font-weight: 600;
@@ -520,6 +533,7 @@
   border-top: 1px solid var(--border);
   padding-top: 14px;
 }
+
 .cmd-total {
   font-size: 1rem;
   font-weight: 800;
@@ -538,6 +552,7 @@
   border: none;
   transition: all 0.2s;
 }
+
 .cmd-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -564,7 +579,6 @@
   animation: spin 0.6s linear infinite;
 }
 
-/* Payment modal (shared with panier) */
 .pay-backdrop {
   position: fixed;
   inset: 0;
@@ -577,10 +591,12 @@
   padding: 16px;
   animation: backdropIn 0.2s ease;
 }
+
 @keyframes backdropIn {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -595,11 +611,13 @@
   overflow: hidden;
   animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 @keyframes modalIn {
   from {
     opacity: 0;
     transform: translateY(20px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -632,6 +650,7 @@
   color: var(--text);
   margin: 0 0 2px;
 }
+
 .pay-subtitle {
   font-size: 13px;
   color: var(--text-muted);
@@ -650,6 +669,7 @@
   transition: all 0.15s;
   flex-shrink: 0;
 }
+
 .pay-close:hover {
   background: var(--primary-lighter);
   color: var(--primary);
@@ -659,4 +679,32 @@
   display: flex;
   gap: 10px;
   padding: 4px 24px 24px;
+}
+
+.hero-actions {
+  position: absolute;
+  top: 28px;
+  right: 48px;
+  z-index: 10;
+}
+
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: white;
+  color: #16a34a;
 }
