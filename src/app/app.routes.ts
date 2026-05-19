@@ -7,6 +7,7 @@ import { Panier } from './components/panier/panier';
 import { PreparateurDashboard } from './dashboards/preparateur-dashboard/preparateur-dashboard';
 import { LivreurDashboard } from './dashboards/livreur-dashboard/livreur-dashboard';
 import { Admin } from './components/admin/admin';
+import { authGuard } from './Gaurds/auth-guard';
 
 export const routes: Routes = [
     {path:'', redirectTo:'catalogue', pathMatch:'full'},
@@ -15,7 +16,7 @@ export const routes: Routes = [
     {path:'catalogue',component:Catalogue},
     {path:'produit/:id',component:ProduitDetail},
     { path: 'panier', component: Panier },
-    {path:'preparateur',component:PreparateurDashboard},
-    {path:'livreur',component:LivreurDashboard},
-    {path:'admin',component:Admin}
+    {path:'preparateur',component:PreparateurDashboard,canActivate: [authGuard(['PREPARATEUR'])]},
+    {path:'livreur',component:LivreurDashboard, canActivate: [authGuard(['LIVREUR'])]},
+    {path:'admin',component:Admin,canActivate: [authGuard(['ADMIN'])]}
 ];

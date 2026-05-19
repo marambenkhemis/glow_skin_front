@@ -50,7 +50,12 @@
         (dragleave)="onCartDragLeave()"
         (drop)="onCartDrop($event)"
       >
-        <a routerLink="/panier" class="cart-btn">
+        <a
+          [routerLink]="auth.isLoggedIn() ? '/panier' : null"
+          class="cart-btn"
+          [class.disabled-cart]="!auth.isLoggedIn()"
+          (click)="!auth.isLoggedIn() && $event.preventDefault()"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
