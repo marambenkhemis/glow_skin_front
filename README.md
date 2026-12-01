@@ -1,59 +1,124 @@
-# GlowSkin
+# GlowSkin – Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+## Project Overview
 
-## Development server
+GlowSkin is a beauty and skincare e-commerce web application developed using Angular.
 
-To start a local development server, run:
+The application provides an online shopping experience where customers can browse skincare products, view product details, manage their shopping cart and place orders.
 
-```bash
-ng serve
+It also includes dedicated interfaces for administrators, preparateurs and delivery personnel.
+
+## Technologies Used
+
+- Angular 21
+- TypeScript
+- HTML5
+- CSS3
+- RxJS
+- Bootstrap (if used in the project interface)
+
+## Main Features
+
+### Customer Interface
+- User registration and login.
+- Browse the product catalogue.
+- View product details.
+- Search for products.
+- Filter products by category.
+- Add products to the shopping cart.
+- Manage shopping cart items.
+- Place orders.
+
+### Administrator Interface
+- Manage products and categories.
+- Manage users.
+- Manage delivery personnel and preparateurs.
+- Manage orders.
+
+### Preparateur Interface
+- View assigned orders.
+- Manage order preparation.
+- Update order preparation status.
+
+### Delivery Personnel Interface
+- View assigned orders.
+- Manage delivery operations.
+- Confirm or refuse deliveries.
+
+## Project Structure
+
+```text
+src/
+└── app/
+    ├── components/
+    │   ├── admin/
+    │   ├── login/
+    │   ├── navbar/
+    │   ├── panier/
+    │   ├── produits/
+    │   │   ├── catalogue/
+    │   │   └── produit-detail/
+    │   └── register/
+    │
+    ├── dashboards/
+    │   ├── livreur-dashboard/
+    │   └── preparateur-dashboard/
+    │
+    ├── environments/
+    ├── Gaurds/
+    ├── models/
+    ├── services/
+    ├── app.config.ts
+    └── app.routes.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Installation and Execution
 
-## Code scaffolding
+### Prerequisites
+- Node.js
+- npm
+- Angular CLI
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 1. Clone the repository
 
 ```bash
-ng generate --help
+git clone YOUR_FRONTEND_REPOSITORY_URL
 ```
 
-## Building
-
-To build the project run:
+### 2. Navigate to the project
 
 ```bash
-ng build
+cd GlowSkin-Frontend
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 3. Install dependencies
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### 4. Start the development server
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 5. Open the application
 
-## Additional Resources
+Navigate to:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+http://localhost:4200
+
+## Backend Connection
+
+The frontend communicates with the Spring Boot backend through REST APIs.
+
+Default API URL:
+
+http://localhost:8081/api
+
+Make sure the backend and PostgreSQL database are running before using the application.
+
+## Project
+
+GlowSkin – E-commerce Web Application
