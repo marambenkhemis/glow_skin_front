@@ -15,7 +15,6 @@ It also includes dedicated interfaces for administrators, preparateurs and deliv
 - HTML5
 - CSS3
 - RxJS
-- Bootstrap (if used in the project interface)
 
 ## Main Features
 
@@ -82,13 +81,13 @@ src/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_FRONTEND_REPOSITORY_URL
+git clone https://github.com/marambenkhemis/glow_skin_front
 ```
 
 ### 2. Navigate to the project
 
 ```bash
-cd GlowSkin-Frontend
+cd glow-skin-frontend
 ```
 
 ### 3. Install dependencies
